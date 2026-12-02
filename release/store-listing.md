@@ -68,7 +68,8 @@ Every answer in the age rating questionnaire is None or No: no violence of any k
 
 ## Price and availability
 
-Free (no in-app purchases), in every country and region. iPhone only: availability on Apple silicon Macs and on Apple Vision Pro is turned off.
+Free (no in-app purchases), in every country and region except China mainland, left out on 2026-12-01 because it needs a Security Assessment and an AIGC declaration first. iPhone only: availability on Apple silicon Macs and on Apple Vision Pro is turned off.
+<!-- Content Rights (App Information), answered 2026-12-01: no third-party content; the rules text, board drawings, icon and sounds are the app's own. -->
 
 ## Copyright
 
