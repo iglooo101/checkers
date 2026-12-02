@@ -121,7 +121,9 @@ build warnings treated as errors.
    alters them. Every third-party SDK MUST ship its own privacy manifest and justify its data
    collection in the plan.
 4. All network traffic MUST use HTTPS with App Transport Security enabled. ATS exceptions MUST NOT
-   be added without documented approval recorded in the plan.
+   be added without documented approval recorded in the plan. Traffic that Apple's frameworks
+   carry themselves, such as GameKit's matchmaking and live match data, is outside this rule; the
+   app MUST NOT send anything over the network other than through them.
 
 **Verified by**: Xcode privacy report generated from each release archive; grep for
 `NSAppTransportSecurity` exceptions; code review of storage calls.
@@ -180,8 +182,10 @@ data.
 
 ## Platform & Technology Constraints
 
-- **App**: A native, fully offline American checkers game for iPhone: play the computer at three
-  difficulty levels, or two players on one device.
+- **App**: A native American checkers game for iPhone: play the computer at three difficulty
+  levels, two players on one device, or, from version 1.1, a friend online through Game Center.
+  Everything except online play works offline, and the app has no servers, accounts or analytics
+  of its own.
 - **Platform**: iPhone only, in portrait orientation. iPad is not supported in the first release.
   The minimum deployment target is iOS 26.2.
 - **Toolchain**: The latest Xcode the development Mac runs, never below the App Store's minimum
@@ -224,4 +228,4 @@ Xcode, a newer Mac is needed before the next upload.
    the merge.
 4. Dates use ISO format (YYYY-MM-DD). "Last Amended" MUST be updated with every amendment.
 
-**Version**: 1.2.0 | **Ratified**: 2026-10-15 | **Last Amended**: 2026-10-25
+**Version**: 1.3.0 | **Ratified**: 2026-10-15 | **Last Amended**: 2026-12-01

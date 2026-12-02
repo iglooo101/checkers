@@ -1,6 +1,11 @@
 # Functional Requirements Document: Checkers
 
-Version 1.3.4 · 2026-11-05
+Version 1.4 · 2026-12-01
+
+Changes in 1.4 (for version 1.1 of the app): online play against an invited friend through Game
+Center. Section 20 added (FR-ONL-01 to FR-ONL-14); sections 2, 3, 4, 5, 6, 9, 12, 13, 18 and 19
+updated for it; FR-PRIV-01 reworded: the app uses the network only through Game Center during
+online play.
 
 Changes in 1.3.4: FR-AI-02 changed: every level plays more weakly. Easy, Medium and Hard look
 1, 2 and 3 turns ahead, and Easy now and then gives a man away.
@@ -36,7 +41,10 @@ requirement has an ID (for example `FR-MOVE-03`) so specs, plans and tests can r
 
 - A single player plays American checkers against the computer at one of three difficulty levels,
   or two players take turns on one device.
-- The app is fully offline. It has no accounts, no online play and no analytics.
+- From version 1.1, two players can also play a live game on their own iPhones: one invites a
+  friend through Game Center (section 20).
+- Everything except online play works offline. The app has no accounts or servers of its own and
+  no analytics; online play uses only Apple's Game Center.
 - The first release ships in English on iPhone, in portrait only.
 
 ## 3. Glossary
@@ -49,7 +57,9 @@ requirement has an ID (for example `FR-MOVE-03`) so specs, plans and tests can r
 | Capture chain | A sequence of one or more jumps made by one piece in one turn. |
 | Movable piece | A piece of the side to move that has at least one legal move. |
 | Saved game | The single unfinished game the app keeps for resuming. |
-| Record | The player's win/loss/draw totals against the computer. |
+| Online game | A live game between two iPhones, started by inviting a friend through Game Center. |
+| Friend | The other player in an online game, shown by their Game Center name. |
+| Record | The player's win/loss/draw totals against the computer and in online games. |
 
 ## 4. Screens and navigation
 
@@ -57,6 +67,8 @@ requirement has an ID (for example `FR-MOVE-03`) so specs, plans and tests can r
 Home
  ├── Continue ───────────────► Game
  ├── New game ─► Game setup ─► Game ─► Result panel ─► Play again / Home
+ │                  └─ Online friend ─► Game Center invite ─► Online game ─► Rematch / Done
+ │   (an accepted invite opens the online game from anywhere)
  ├── Statistics
  ├── Rules
  └── Settings
@@ -73,13 +85,14 @@ Home
 ## 5. Starting a game
 
 - **FR-SETUP-01** New game MUST open Game setup, where the player chooses the opponent:
-  **Computer** or **Two players**.
+  **Computer**, **Two players** or **Online friend** (section 20).
 - **FR-SETUP-02** With Computer, the player MUST choose a difficulty (**Easy**, **Medium**,
   **Hard**) and a side (**Light**, **Dark**, **Random**).
 - **FR-SETUP-03** Game setup MUST preselect the opponent, difficulty and side used in the previous
-  game. On first use the defaults are Computer, Easy and Light.
-- **FR-SETUP-04** If a saved game exists, starting a new game MUST first ask "Abandon current
-  game?" Confirming discards the saved game; cancelling returns to setup with the saved game
+  game. On first use the defaults are Computer, Easy and Light. Online friend is never
+  preselected: after an online game, setup keeps the last Computer or Two players choice.
+- **FR-SETUP-04** If a saved game exists, starting a new Computer or Two players game MUST first
+  ask "Abandon current game?" Confirming discards the saved game; cancelling returns to setup with the saved game
   intact.
 - **FR-SETUP-05** An abandoned game MUST NOT change the record.
 - **FR-SETUP-06** Every game MUST start from the standard American checkers position: 12 men per
@@ -102,7 +115,8 @@ Home
   between turns.
 - **FR-GAME-05** Players MUST be referred to as Light and Dark. Two-player games have no name
   entry.
-- **FR-GAME-06** The Game screen menu MUST offer Undo, Resign, Rules, Settings and Home.
+- **FR-GAME-06** The Game screen menu MUST offer Undo, Resign, Rules, Settings and Home. An online
+  game's menu has no Undo (FR-ONL-08).
 - **FR-GAME-07** The board MUST be drawn in the board theme selected in Settings (see
   FR-SET-02).
 
@@ -170,7 +184,8 @@ Home
 - **FR-END-05** There MUST be no draw offers and no draw by agreement.
 - **FR-END-06** When a game ends, a result panel MUST appear over the board. It states the outcome
   and reason (for example "Dark wins: no moves left", "Light resigned", "Draw by repetition") and
-  offers **Play again** and **Home**. The final position MUST stay visible behind it.
+  offers **Play again** and **Home**. The final position MUST stay visible behind it. An online
+  game's result panel offers Rematch and Done instead (FR-ONL-10).
 - **FR-END-07** Play again MUST start a new game with the same opponent, difficulty and side
   settings. For a side of Random, it assigns a new random side.
 - **FR-END-08** A finished game MUST NOT be the saved game. After it ends, Continue is no longer
@@ -212,7 +227,8 @@ Home
 ## 12. Saving and resuming
 
 - **FR-SAVE-01** The app MUST save the unfinished game automatically after every turn and when the
-  app goes to the background. The player never saves manually.
+  app goes to the background. The player never saves manually. Online games are never saved
+  (FR-ONL-11).
 - **FR-SAVE-02** The app MUST keep at most one saved game.
 - **FR-SAVE-03** Continue MUST restore the saved game exactly: the position, side to move, opponent
   and difficulty, undo history and draw-rule counters.
@@ -224,10 +240,12 @@ Home
 ## 13. Statistics
 
 - **FR-STAT-01** The Statistics screen MUST show wins, losses and draws against the computer for
-  each difficulty level.
+  each difficulty level, and in a separate Online section, wins, losses and draws in online games
+  (FR-ONL-12).
 - **FR-STAT-02** A game against the computer MUST be recorded when it ends by no legal moves,
   resignation (a loss for the player) or a draw rule.
-- **FR-STAT-03** Two-player games and abandoned games MUST NOT be recorded.
+- **FR-STAT-03** Two-player games and abandoned games MUST NOT be recorded. Online games are
+  recorded as FR-ONL-12 says.
 - **FR-STAT-04** When no game has been recorded, Statistics MUST show an empty state that explains
   how to get a record.
 - **FR-STAT-05** The record cannot be reset in this release.
@@ -287,14 +305,19 @@ Home
 - **FR-PLAT-02** *Removed in v1.1: iPad is out of scope for the first release (see section 19).*
 - **FR-PLAT-03** The first release MUST ship in English. All user-facing text MUST be localizable.
 - **FR-PRIV-01** All data (saved game, record, settings) MUST stay on the device. The app MUST NOT
-  make network requests, require an account or collect analytics.
-- **FR-PRIV-02** The app MUST NOT request any system permission.
+  use the network except through Game Center during online play, MUST NOT have servers or
+  accounts of its own and MUST NOT collect analytics. Everything except online play MUST work
+  without a network connection.
+- **FR-PRIV-02** The app MUST NOT request any system permission. Signing in to Game Center is
+  Apple's own sheet, not a permission. If online play turns out to need one (for example Local
+  Network), this requirement is decided again before version 1.1 ships.
 
 ## 19. Out of scope
 
 These are excluded from this release by decision:
 
-- Online or Game Center play, achievements and leaderboards
+- Random online opponents, turn-by-turn online games, chat, achievements and leaderboards, and
+  records per friend
 - Rule variants other than American checkers, and rule options
 - Draw offers or draw by agreement
 - Game clocks and timers
@@ -303,3 +326,45 @@ These are excluded from this release by decision:
 - Hints that suggest moves, and an interactive tutorial
 - Player names, multiple saved games and resetting statistics
 - Languages other than English, iPad, and iPhone landscape
+
+## 20. Online play
+
+Added in 1.4, for version 1.1 of the app. Two players play a live game on their own iPhones,
+each with the app open; there is no own server.
+
+*Planned for version 1.1: E9 (#207) adds the tests and removes this line.*
+
+- **FR-ONL-01** With **Online friend** chosen in Game setup, Start MUST sign the player in to Game
+  Center if needed (Apple's sheet, the first time only) and then open Apple's invite screen, where
+  the player invites one friend. Offline play MUST never ask the player to sign in.
+- **FR-ONL-02** A friend who accepts an invite MUST land directly in the online game, from
+  anywhere in the app. A Computer or Two players game on screen is saved first, as when the app
+  goes to the background.
+- **FR-ONL-03** If Game Center is turned off, sign-in is declined or the invite fails, the app
+  MUST say that online play needs Game Center and return to Game setup.
+- **FR-ONL-04** Sides MUST be drawn at random for every online game, rematches included. Both
+  phones MUST say which side their player has ("You play Light", "You play Dark") and show the
+  friend's Game Center name.
+- **FR-ONL-05** Each phone MUST show its own player's pieces at the bottom of the board.
+- **FR-ONL-06** During the friend's turn the board MUST be locked and the turn indicator MUST say
+  "Waiting for <name>". The friend's turn MUST then appear step by step, a capture chain one jump
+  at a time as for the computer (FR-AI-05), with sounds and VoiceOver announcements (FR-A11Y-03).
+- **FR-ONL-07** Each phone MUST check every turn it receives against the rules (section 8). A turn
+  the rules reject, a message the app cannot read or a friend's app that is too old or too new
+  MUST end the game as "Connection lost" (FR-ONL-09).
+- **FR-ONL-08** An online game's menu MUST offer Resign, Rules, Settings and Home, and MUST NOT
+  offer Undo. Resigning (after confirming) ends the game and the friend wins.
+- **FR-ONL-09** If either player leaves the game (Home), loses the connection or has the app
+  suspended in the background, both players MUST see "Connection lost". The game ends with no
+  result and is not recorded. Opening Rules or Settings from the game does not leave it.
+- **FR-ONL-10** When an online game ends, the result panel MUST offer **Rematch** and **Done**.
+  Rematch starts a new game, with sides drawn again, once both players choose it while still
+  connected. Done returns Home and ends the match.
+- **FR-ONL-11** Online games MUST NOT be saved, and Continue MUST NOT offer them. A saved Computer
+  or Two players game MUST stay unchanged while the player plays online.
+- **FR-ONL-12** Statistics MUST record an online game that ends by no legal moves, resignation or
+  a draw rule, as a win, loss or draw in the Online section. A game that ends as "Connection lost"
+  MUST NOT be recorded.
+- **FR-ONL-13** Move hints, the board theme and sound effects MUST follow each phone's own
+  settings.
+- **FR-ONL-14** Online play MUST only be with a friend the player invites through Game Center.
