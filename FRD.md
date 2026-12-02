@@ -3,9 +3,9 @@
 Version 1.4 · 2026-12-01
 
 Changes in 1.4 (for version 1.1 of the app): online play against an invited friend through Game
-Center. Section 20 added (FR-ONL-01 to FR-ONL-14); sections 2, 3, 4, 5, 6, 9, 12, 13, 18 and 19
-updated for it; FR-PRIV-01 reworded: the app uses the network only through Game Center during
-online play.
+Center. Section 20 added (FR-ONL-01 to FR-ONL-14); sections 2, 3, 4, 5, 6 (FR-GAME-01), 9, 12,
+13, 18 and 19 updated for it; FR-PRIV-01 reworded: the app uses the network only through Game
+Center during online play.
 
 Changes in 1.3.4: FR-AI-02 changed: every level plays more weakly. Easy, Medium and Hard look
 1, 2 and 3 turns ahead, and Easy now and then gives a man away.
@@ -92,8 +92,8 @@ Home
   game. On first use the defaults are Computer, Easy and Light. Online friend is never
   preselected: after an online game, setup keeps the last Computer or Two players choice.
 - **FR-SETUP-04** If a saved game exists, starting a new Computer or Two players game MUST first
-  ask "Abandon current game?" Confirming discards the saved game; cancelling returns to setup with the saved game
-  intact.
+  ask "Abandon current game?" Confirming discards the saved game; cancelling returns to setup
+  with the saved game intact.
 - **FR-SETUP-05** An abandoned game MUST NOT change the record.
 - **FR-SETUP-06** Every game MUST start from the standard American checkers position: 12 men per
   side on the dark squares of the three rows nearest each player, with Light to move.
@@ -106,7 +106,8 @@ Home
 ## 6. The game screen
 
 - **FR-GAME-01** The Game screen MUST show the board and a turn indicator. It shows no other game
-  information, such as piece counts, a move list or timers.
+  information, such as piece counts, a move list or timers, except an online game's line with
+  the player's side and the friend's name (FR-ONL-04).
 - **FR-GAME-02** The turn indicator MUST state whose turn it is ("Light to move", "Dark to move").
   When a capture is mandatory it MUST say so ("Light to move · capture required").
 - **FR-GAME-03** Against the computer, the player's own pieces MUST be at the bottom of the board,
@@ -343,8 +344,8 @@ each with the app open; there is no own server.
 - **FR-ONL-03** If Game Center is turned off, sign-in is declined or the invite fails, the app
   MUST say that online play needs Game Center and return to Game setup.
 - **FR-ONL-04** Sides MUST be drawn at random for every online game, rematches included. Both
-  phones MUST say which side their player has ("You play Light", "You play Dark") and show the
-  friend's Game Center name.
+  phones MUST show, for the whole game, a line under the turn indicator with their player's side
+  and the friend's Game Center name: "You: Light · vs <name>" or "You: Dark · vs <name>".
 - **FR-ONL-05** Each phone MUST show its own player's pieces at the bottom of the board.
 - **FR-ONL-06** During the friend's turn the board MUST be locked and the turn indicator MUST say
   "Waiting for <name>". The friend's turn MUST then appear step by step, a capture chain one jump
@@ -354,9 +355,12 @@ each with the app open; there is no own server.
   MUST end the game as "Connection lost" (FR-ONL-09).
 - **FR-ONL-08** An online game's menu MUST offer Resign, Rules, Settings and Home, and MUST NOT
   offer Undo. Resigning (after confirming) ends the game and the friend wins.
-- **FR-ONL-09** If either player leaves the game (Home), loses the connection or has the app
-  suspended in the background, both players MUST see "Connection lost". The game ends with no
-  result and is not recorded. Opening Rules or Settings from the game does not leave it.
+- **FR-ONL-09** If either player leaves the game (Home) or loses the connection, both players MUST
+  see "Connection lost". The game ends with no result and is not recorded. A player whose app goes
+  to the background may return within 30 seconds and the game goes on; meanwhile the friend sees
+  "<name> stepped away", and after 30 seconds the game ends as "Connection lost". Opening Rules or
+  Settings from the game does not leave it. A phone that hears nothing from the friend's phone
+  for 15 seconds treats the connection as lost; a shorter dip does not end the game.
 - **FR-ONL-10** When an online game ends, the result panel MUST offer **Rematch** and **Done**.
   Rematch starts a new game, with sides drawn again, once both players choose it while still
   connected. Done returns Home and ends the match.
