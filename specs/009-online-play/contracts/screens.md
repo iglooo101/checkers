@@ -17,11 +17,12 @@ Identifiers are for UI tests.
 
 | Element | Identifier | Text |
 |---|---|---|
+| Starting (phase `connecting`) | `online.connecting` | "Starting the game with <name>…" over the empty board, board locked, a progress indicator; the menu offers Home only |
 | Turn indicator, own turn | `game.turn` | as today ("Light to move", "· capture required") |
 | Turn indicator, friend's turn | `game.turn` | "Waiting for <name>" |
 | Turn indicator, friend away | `game.turn` | "<name> stepped away" |
 | Side line (new) | `online.sideLine` | "You: Light · vs <name>" or "You: Dark · vs <name>" |
-| Menu | `game.menu` | Resign, Rules, Settings, Home (no Undo) |
+| Menu | `game.menu` | Resign, Rules, Settings, Home (no Undo); Resign disabled during the friend's turn |
 | Resign confirmation | | as today ("Resign as Light?") |
 
 The side line sits directly under the turn indicator, in primary text, wraps at large sizes and

@@ -91,6 +91,9 @@ system permission (FR-031, spike S2); no servers, accounts or analytics; engine 
   the Game Center sign-in view controller (I.1).
 - **Background time**: `UIApplication.beginBackgroundTask` behind `BackgroundTime` (R2).
 - **The no-network check** allows `import GameKit` only in `Features/Online/GameKit*.swift` (R14).
+- **Live adapters without unit tests**: `GameKitConnection`, `GameKitMatchmaker` and the live
+  `BackgroundTime` wrap system APIs and cannot run without devices; every behavior above them is
+  tested through the fakes (III.4), and the adapters through the hand checks (quickstart §3).
 - **Spikes first**: S0 to S3 run on devices before story code; a result that breaks the 30-second
   away time or the no-permission promise goes to the owner (research R2, R4).
 

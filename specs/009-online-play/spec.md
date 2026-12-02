@@ -22,6 +22,10 @@
 - Q: When a friend's phone drops off the network without warning, how quickly must "Connection
   lost" appear on the other phone? → A: Within 15 seconds; a signal dip shorter than that does
   not end the game.
+- *Added after `/speckit-analyze`*: a resignation could cross the friend's game-ending turn and
+  leave the two phones with different results. The owner chose: online, Resign is available only
+  on the player's own turn, so no turn can be in flight (FRD FR-ONL-08 revised in 1.4 before
+  release).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -71,9 +75,9 @@ result.
    **Then** the jumps appear one at a time, as for the computer, with the move sounds and, with
    VoiceOver on, one announcement per step.
 9. **Given** an online game, **When** the player opens the game menu, **Then** it offers Resign,
-   Rules, Settings and Home, and no Undo.
-10. **Given** an online game, **When** the player resigns and confirms, **Then** both phones show
-    the result panel with the friend as the winner.
+   Rules, Settings and Home, and no Undo; Resign is available only on the player's own turn.
+10. **Given** an online game and the player's turn, **When** the player resigns and confirms,
+    **Then** both phones show the result panel with the friend as the winner.
 11. **Given** an online game, **When** a side has no legal move or a draw rule applies, **Then**
     both phones show the same result panel at the same position.
 12. **Given** two phones with different settings, **When** they play each other, **Then** each
@@ -217,8 +221,8 @@ and check no sign-in is ever asked for.
   screen and returns to Game setup.
 - A capture chain is half shown when the connection drops: the game ends as "Connection lost"; the
   board is not left in a half-played state that could be continued.
-- A player resigns at the same moment the friend's turn arrives: one outcome is shown on both
-  phones, and the game is recorded once on each.
+- A player tries to resign during the friend's turn: Resign is unavailable until the friend's
+  turn has been shown, so a resignation never crosses a turn in flight.
 - The connection drops after the last move but before both phones show the result: each phone
   records only a result its own rules reached; neither records a game it saw as "Connection lost".
 - Both players choose Rematch and then one loses the connection before the new game starts: both
@@ -269,8 +273,9 @@ and check no sign-in is ever asked for.
   (FR-ONL-07).
 - **FR-013**: An online game's menu MUST offer Resign, Rules, Settings and Home and MUST NOT offer
   Undo (FR-ONL-08, FR-GAME-06).
-- **FR-014**: Resigning, after the usual confirmation, MUST end the game on both phones with the
-  friend as the winner (FR-ONL-08, FR-END-02).
+- **FR-014**: Resign MUST be available only on the player's own turn; resigning, after the usual
+  confirmation, MUST end the game on both phones with the friend as the winner (FR-ONL-08,
+  FR-END-02).
 - **FR-015**: A game that ends by no legal moves or a draw rule MUST show the same result on both
   phones (FR-END-01, FR-END-03, FR-END-04).
 - **FR-016**: Move hints, the board theme and sound effects MUST follow each phone's own settings

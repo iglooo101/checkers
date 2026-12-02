@@ -58,8 +58,10 @@ Fakes: `PairedFakeConnection.pair()` returns two linked ends; each end can `drop
    turn is validated (data-model "Validation on receipt") and shown step by step: 0.5 s before the
    first step and between jumps, as for the computer.
 4. **Pings**: every 3 s from `connecting` until the match closes.
-5. **End by rules or resignation**: `resign` is sent before the local result shows; a received
-   `resign` ends the game with the friend resigned. Both phones show the result panel; each records
+5. **End by rules or resignation**: Resign is offered only on the local player's turn, so no
+   friend's turn can be in flight; `resign` is sent before the local result shows; a received
+   `resign` ends the game with the friend resigned, and one that arrives on the local player's
+   turn or after the game ended is a `badMessage`. Both phones show the result panel; each records
    one result once. Phase `ended`.
 6. **Rematch / Done**: `rematch` from both → back to step 2 with new nonces. `done` from either →
    the other phone's Rematch is disabled ("<name> left"), Done still returns Home. Phase `closed`.
@@ -74,6 +76,7 @@ Fakes: `PairedFakeConnection.pair()` returns two linked ends; each end can `drop
 | `away`, no `back` within 30 s | lost(`awayLimit`) | Rematch disabled |
 | undecodable message, unknown kind | lost(`badMessage`) | lost(`badMessage`) |
 | `v` ≠ 1 | lost(`version`) | n/a |
+| an invitation while a match is open | declined; the match goes on | declined |
 | `turn` out of turn or rejected by the engine | lost(`illegalTurn`) | lost(`illegalTurn`) |
 | `send` throws | lost(`disconnected`) | Rematch disabled |
 | local player chooses Home | sends `done`, closes, Home; nothing recorded | Done |

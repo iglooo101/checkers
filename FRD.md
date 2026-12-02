@@ -354,7 +354,8 @@ each with the app open; there is no own server.
   the rules reject, a message the app cannot read or a friend's app that is too old or too new
   MUST end the game as "Connection lost" (FR-ONL-09).
 - **FR-ONL-08** An online game's menu MUST offer Resign, Rules, Settings and Home, and MUST NOT
-  offer Undo. Resigning (after confirming) ends the game and the friend wins.
+  offer Undo. Resign is available only on the player's own turn; resigning (after confirming)
+  ends the game and the friend wins.
 - **FR-ONL-09** If either player leaves the game (Home) or loses the connection, both players MUST
   see "Connection lost". The game ends with no result and is not recorded. A player whose app goes
   to the background may return within 30 seconds and the game goes on; meanwhile the friend sees
