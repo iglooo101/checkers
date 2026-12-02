@@ -3,7 +3,9 @@
 it and the release checklist's manual checks (specs/008-release-1-0/research.md R15).
 
 Tests name FRD IDs in their Swift Testing display names (`@Test("US1 FR-MOVE-03: …")`) or, for
-XCTest methods, in the `///` comment above `func test…`. Standard library only.
+XCTest methods, in the `///` comment above `func test…`. A requirement in an FRD section whose
+text starts a line with "*Planned" (for example "*Planned for version 1.1: no tests yet.*") is
+planned, not missing, until a test or manual check names it. Standard library only.
 
 Usage:
   python3 scripts/traceability.py           # write specs/008-release-1-0/traceability.md
@@ -24,12 +26,17 @@ FUNC = re.compile(r"\bfunc\s+(\w+)\s*\(")
 
 
 def requirements(frd):
-    """The FRD's IDs in their order, each with whether it was removed."""
-    found = []
+    """The FRD's IDs in their order, each with "removed", "planned" or "" (a current one)."""
+    found, planned = [], False
     for line in frd.read_text().splitlines():
+        if line.startswith("## "):
+            planned = False
+        elif line.startswith("*Planned"):
+            planned = True
         match = DEFINITION.match(line)
         if match:
-            found.append((match.group(1), match.group(2).lstrip().startswith("*Removed")))
+            removed = match.group(2).lstrip().startswith("*Removed")
+            found.append((match.group(1), "removed" if removed else ("planned" if planned else "")))
     return found
 
 
@@ -84,12 +91,17 @@ def matrix(frd, directories, checklist, root):
     """The Markdown text and the IDs with neither a test nor a manual check."""
     named = tests(directories, root)
     checks = manual_checks(checklist)
-    rows, counts, missing = [], {"covered": 0, "removed": 0, "missing": 0}, []
-    for requirement, removed in requirements(frd):
+    rows, counts, missing = [], {"covered": 0, "removed": 0, "planned": 0, "missing": 0}, []
+    for requirement, state in requirements(frd):
         covering = [f"`{file}` › {name}".replace("|", "\\|")
                     for file, name, ids in named if requirement in ids]
         manual = checks.get(requirement, [])
-        status = "removed" if removed else ("covered" if covering or manual else "missing")
+        if state == "removed":
+            status = "removed"
+        elif covering or manual:
+            status = "covered"
+        else:
+            status = state or "missing"
         counts[status] += 1
         if status == "missing":
             missing.append(requirement)
@@ -108,7 +120,7 @@ def matrix(frd, directories, checklist, root):
         "`python3 scripts/traceability.py` and commit this file with the test.",
         "",
         f"**Covered:** {counts['covered']} · **Removed:** {counts['removed']} · "
-        f"**Missing:** {counts['missing']}",
+        f"**Planned:** {counts['planned']} · **Missing:** {counts['missing']}",
         "",
         "| FRD ID | Status | Tests | Manual checks |",
         "|---|---|---|---|",

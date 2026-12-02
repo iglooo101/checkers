@@ -43,6 +43,17 @@ elif [[ "$output" != *"FR-BBB-02"* ]]; then
   fail "the failure should name FR-BBB-02; it printed: $output"
 fi
 
+# A requirement in a section marked "*Planned" is planned, not missing; without the mark it is
+# missing and --check names it.
+grep -v '^\*Planned' "$FIXTURES/FRD.md" > "$TMP/unplanned-frd.md"
+if output="$(python3 "$SCRIPTS/traceability.py" --root "$FIXTURES" --frd "$TMP/unplanned-frd.md" \
+  --tests "$FIXTURES/tests" --checklist "$FIXTURES/release.md" --out "$TMP/unplanned.md" \
+  --check 2>&1)"; then
+  fail "--check should fail when FR-CCC-01 is not in a planned section"
+elif [[ "$output" != *"FR-CCC-01"* ]]; then
+  fail "the failure should name FR-CCC-01; it printed: $output"
+fi
+
 # --check fails on a matrix that is out of date.
 cp "$TMP/matrix.md" "$TMP/stale.md"
 echo "| FR-ZZZ-99 | covered | — | — |" >> "$TMP/stale.md"
