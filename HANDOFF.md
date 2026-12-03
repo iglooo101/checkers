@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-11-09
+Last updated: 2026-12-03
 
 ## Working rules (set by the user, 2026-10-16)
 
@@ -23,7 +23,16 @@ Last updated: 2026-11-09
 
 ## Current state
 
-- **2026-12-02 (updated 2026-12-03, not yet committed): 1.0 submitted, approved and released.** Build 5 was
+- **2026-12-03: E8 is done and 1.0 is on the App Store.** E8's last tasks closed (T021, T022,
+  T046–T048, T053–T057, T063; `validation.md` §5 and §9); #169 and its open features and tasks
+  are Done and closed; #220 to #223 (launch time, neutral word, Redo, sound delay) moved to M6
+  Release 1.1. `gh` 2.106.0 was installed in `~/.local/bin` on the Mac Studio (no Homebrew;
+  official release, checksum checked), where `scripts/project/gh_client.py` finds it; it reads
+  `GH_TOKEN`. `main` was fast-forwarded to `009-online-play` after CI passed (E9's planning
+  documents and the traceability change come with it). **Next: E9's F9.1** (#227, #225), then
+  `/speckit-implement` on `009-online-play`.
+
+- **2026-12-02 (updated 2026-12-03): 1.0 submitted, approved and released.** Build 5 was
   submitted for App Store review on 2026-12-01 (submission `6f33d4f4-f62c-4999-a868-835921ba44dd`).
   On 2026-12-02 App Review answered "Guideline 2.1 - Information Needed - New App Submission"
   (no bug found; it asked for a screen recording on a physical device with the latest iOS and

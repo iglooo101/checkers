@@ -1,6 +1,6 @@
 # Execution Plan
 
-Last updated: 2026-11-09 · Board: [Checkers project](https://github.com/users/iglooo101/projects/1/views/1) · Source: `FRD.md` v1.3.4, constitution v1.2.0
+Last updated: 2026-12-03 · Board: [Checkers project](https://github.com/users/iglooo101/projects/1/views/1) · Source: `FRD.md` v1.3.4, constitution v1.2.0
 
 This file tracks what is in progress and what is left to finish the project. It mirrors the
 GitHub project board; when they disagree, fix both in the same change.
@@ -42,23 +42,15 @@ Epics are listed in execution order.
 | 5 | E4 Computer opponent | #95 | M3 Computer opponent | P1 | 4/4 | 18/18 | Done |
 | 6 | E5 Saving and statistics | #114 | M4 Feature complete | P1 | 3/3 | 18/18 | Done |
 | 7 | E6 Settings, themes, sound and rules | #132 | M4 Feature complete | P1 | 5/5 | 17/17 | Done |
-| 8 | E8 Release 1.0 | #169 | M5 Release 1.0 | P2 | 2/4 | 16/22 | In Progress |
-| 9 | E9 Online play | #207 | M6 Release 1.1 | P2 | 0/1 | 0/6 | Todo |
-| | **Total** | | | | **39/42** | **155/167** | |
+| 8 | E8 Release 1.0 | #169 | M5 Release 1.0 | P2 | 4/4 | 22/22 | Done |
+| 9 | E9 Online play | #207 | M6 Release 1.1 | P2 | 1/8 | 6/19 | In Progress |
+| | **Total** | | | | **42/49** | **167/180** | |
 <!-- END GENERATED: progress -->
 
 ## In progress
 
 <!-- BEGIN GENERATED: in-progress -->
-- #169 E8: Release 1.0
-- #180 F8.2: Performance
-- #181 Cold launch under 400 ms on a recent iPhone (release build)
-- #182 Hitch-ratio check during play and AI turns
-- #183 F8.3: App Store delivery
-- #186 TestFlight build and beta round
-- #187 Submit for App Store review
-- #205 Validate the E8 slice and update project docs
-- #219 Make every level easier: Easy, Medium and Hard look 1, 2 and 3 turns ahead (FR-AI-02)
+- #207 E9: Online play
 <!-- END GENERATED: in-progress -->
 
 ## Next up
@@ -77,105 +69,24 @@ background, and Continue restores them; Start asks before abandoning a saved gam
 against the computer count in the record that Statistics shows; an unreadable save or record is
 reported once (E5). With E6, Settings chooses one of three board themes (Classic, Modern,
 Playful, with previews), turns the four original sounds and the move hints on and off, and Rules
-explains the game in seven illustrated sections.
+explains the game in seven illustrated sections. E8 measured it on the phone, gave it an icon, a store listing and
+diagnostics, ran a TestFlight beta with six testers, and released version 1.0 on the App Store on
+2026-12-03.
 
-1. **E8 Release 1.0 (#169)**, the last epic, on branch `008-release-1-0`: spec written and
-   clarified (#171, #172), the constitution's toolchain line amended (v1.2.0, FR-032) and the
-   plan written (#173: `plan.md`, research R1–R17 measured on the phone, data model, three
-   contracts, quickstart), `tasks.md` generated and analyzed (#174: 57 tasks; 15 findings
-   applied), and the board reconciled (#175, adding #205), which completes F8.0 (#170).
-   Setup, Foundational and US1's code tasks are done (T001–T011: baseline of 313 tests, secrets
-   guard and pre-push hook, `device.sh`, the `checkers-device` scheme, network guard,
-   traceability matrix (#179 done), archive privacy check on a local archive, board fit on the
-   smallest and largest iPhones). **US3 (diagnostics, #192) is done** (T023–T028: code in
-   `f328c30`, CI run 40272374316; the user's phone check with simulated payloads passed).
-   **#206 (T058, the engine's speed check on this Mac) is done**: the blocking plan runs the
-   engine's tests one at a time (`parallelizable` off in `checkers.xctestplan`), which does not
-   change what SC-004 measures; 321 of 321 pass locally and CI run 40345930966 was green on
-   `eb4b680` (the engine's 86 tests in 26.8 s, the count 2.0 s), and `main` was fast-forwarded to
-   it. **US4 is in progress** (#184, #185): the first batch (T029, T030, T032, T033, T035) gives
-   the app its scripted icon in three variants, the name "Checkers" under the icon and the
-   encryption declaration, with tests for the name, the key and the plain launch screen and a
-   stricter `release.sh check` (324 blocking tests, 13 script tests); CI run 40432329029 was
-   green on `325b4b3` and `main` was fast-forwarded to it on 2026-10-28. The second batch
-   (2026-10-28) adds the store listing `release/store-listing.md` with its limits test (T031,
-   T039; 14 script tests), the support and privacy pages, live on GitHub Pages (T038), and the
-   six store screenshots in `release/screenshots/` from `ScreenshotUITests` through
-   `scripts/screenshots.sh`, byte-identical on a second run (T036). Its CI run failed on a slow
-   runner in three timing-bound tests the batch did not touch (`validation.md` §8); the sound
-   test's wait was widened. **US2's code is written** (#181, #182; T015–T020): the computer's
-   timing and sound delay log lines, `device-timings.py`, the session's saved game and
-   `DeviceSessionUITests`, and `device.sh session`, which falls back to a run in which the test
-   launches the app if XCTest gives no hitch metrics for an attached app; rehearsed on the
-   simulator, which reports no hitch metrics. Batch, fix and US2 landed on `main` together
-   (`4e095e3`, CI run 40772536644). **The release tooling
-   is written** (#186, #187; T041–T043, T049, T050): `release.sh` refuses to archive a dirty,
-   unchecked or renumbered commit, uploads with the key in `../secrets` without printing it,
-   records builds, and `submit-check` gates the submission on `checklists/release.md`, which
-   gathers all 27 open hand checks (T042); it landed on `main` (`ba1b928`, CI run 40777068059),
-   and #186 and #187 wait for the owner and Apple. The owner's App Store Connect key is in
-   place (T044, 2026-10-29: a Team Key with the App Manager role; a read-only API call returned
-   200). **Build 1 is in TestFlight** (2026-10-29): the bundle ID registered through the API,
-   the owner made the record (app 6828523739, "Checkers – Classic Board Game"), `release.sh`
-   archived `363f98e` and uploaded it once the Xcode account had made the App Store profile
-   (T045; processed, no export-compliance question), and T054's full checks passed on that
-   commit afterwards (325 of 325). **#185 is done**: the owner approved the screenshots (T037)
-   and the listing (T039), which was entered through the API and read back, and the owner
-   published the privacy label, turned off Macs and Vision Pro and gave the review contact
-   (T040). The owner's internal TestFlight group has build 1. What is left without the owner
-   is the slice's polish (T053, T055–T057) and T054's second run before submission. **#184 is done**: the owner approved the icon, the
-   name and the launch on build 1 from TestFlight (T034, 2026-10-29). **T012 passed** the same
-   day on a fresh TestFlight install with App Privacy Report on (no prompt, portrait
-   throughout, no entry for Checkers). **T013 passed on 2026-11-02, so #177 is done**: both
-   Organizer reports are blank PDFs, which list no collected data, tracking or tracking domains,
-   and the owner accepted that on the evidence of the archive's one manifest and `release.sh
-   check` (`validation.md` §2, RC-20). **T014 passed the same day, so #178 and F8.1 (#176) are
-   done**: the owner's iPad smoke check, on a Release simulator build of the same code (the
-   archive's iPhone device build cannot run in a simulator), went well, and found that `Start`
-   on Game setup can sit below the visible part of the form (#215, T059). T021 and T022 close
-   #181 and #182.
-2. **Now: easier levels in build 5 (#219, T063), from the first external feedback.** The external
-   group's one tester sent two reports on build 4 on 2026-11-05, "Hard game" and "Not an easy game to
-   play" (`validation.md` §6), and the owner decided to make every level easier: Easy, Medium and Hard
-   look 1, 2 and 3 turns ahead (`FRD.md` 1.3.4, FR-AI-02; each level still beats the one below by more
-   than 80 of 100, and loses clearly to build 4's same level). Build 5 (`dbae342`) is uploaded, processed
-   and in the internal groups, RC-21 passed on it, and it passed Beta App Review at once and is in the
-   external group, and the owner answered the tester by email. Left: both playtests on build 5 (RC-04,
-   RC-05; whether Hard still challenges an experienced casual player is open).
-3. **Then: the external testers (T047, the owner), with the release checklist on the latest build
-   during their week.** **Build 5 is in external testing**: on the owner's go-ahead it was submitted
-   for Beta App Review on 2026-11-05 and approved at once, as build 4 was (`validation.md` §6). The
-   group has builds 1, 4 and 5 and five testers, T047's most, with its public link off: three since
-   2026-11-06, the two added that day both new to checkers (T044 done; the first installed build 4 and
-   sent the first feedback; all three read `INSTALLED` on 2026-11-09), and a fourth and a fifth, both
-   also new to checkers, invited on 2026-11-09.
-   Left of T047: the last two installing, and at least a week of testing (to 2026-11-13 or later, and
-   to 2026-11-16 for the last two), the longest wait left. During that
-   week, `checklists/release.md` on build 5's TestFlight install (T046; 25 of its 27 rows are open;
-   RC-20 carries from build 1 and RC-21 passed on build 5), with the phone connected for
-   `scripts/device.sh launch` and `session` (T021; the phone is now on iOS 27.2, so check Xcode 26.3
-   still runs tests on it first). `release.sh submit-check 5` lists what is still open. Steps in
-   `HANDOFF.md`, Next steps 1 and 2.
-
-   How build 4 got here: the owner's iPad checks found controls hidden until scrolling on the smallest
-   window, three times. **#216** pinned `Start` (FR-SETUP-07, build 2); **#217** made Difficulty and
-   Side one line each (FR-SETUP-08, build 3, `b1de6e2`, CI run 41415993172); **#218** put the themes
-   side by side in Settings (FR-SET-05, `FRD.md` 1.3.3, build 4, `abfa729`, CI run 41978292013), which
-   the owner chose over a known limit for 1.0. All three are done, the owner confirmed Game setup on
-   the iPhone 16 with build 3 and Settings on it and on the iPad simulator with build 4, and builds 2
-   and 3 go no further than the internal groups (`validation.md` §2, §6).
-4. The open hand checks of every epic (recorded in each slice's `checklists/validation.md`): E6's
-   iPhone sound checks (a sound's delay, silent mode, the volume buttons, other apps' music, a
-   sound over another) and VoiceOver through Rules and Settings; E4's playtest, iPhone timing and
-   VoiceOver moves; E5's app-switcher and background checks; E7's VoiceOver game; E3's
-   hand-played game and largest-text review. They are now items of E8's release checklist (spec
-   FR-026), run on the TestFlight build before submission.
-5. **After 1.0 is submitted: E9 Online play (#207)** for version 1.1 (milestone M6). The owner
-   approved its design on 2026-11-01 (written in #207): live games against an invited friend
-   through Game Center, no own server; a lost connection ends the game with no result; no undo
-   online; a separate Online record in Statistics; sides drawn at random. F9.0 (#208) starts by
-   revising the FRD to 1.4 and the constitution to 1.3.0 (#209), since both promise a fully
-   offline app, then runs the Spec Kit flow (#210–#214) on a new branch `009-online-play`.
+1. **E8 Release 1.0 (#169) is done.** Build 5 passed the release checklist on TestFlight
+   (2026-12-01), was submitted the same day, answered App Review's Guideline 2.1 information
+   request with a screen recording, was approved on 2026-12-02 and released by the owner on
+   2026-12-03: **Checkers – Classic Board Game 1.0 is on the App Store** (app 6828523739, tag
+   `v1.0` on `dbae342`). Two phone misses were accepted for 1.0 and moved to 1.1: the cold launch
+   median, 5–9 ms over 0.4 s (#220), and the sound delay, about 116 ms median against 0.1 s
+   (#223). Left with the owner: install 1.0 from the store; the VoiceOver checks accepted on the
+   automated tests (RC-07, RC-11, RC-17, RC-18) once VoiceOver can be run on the phone.
+2. **Now: E9 Online play (#207)** for version 1.1 (milestone M6) on `009-online-play`. F9.0 is
+   done (#209–#214: FRD 1.4, constitution 1.3.0, spec, clarifications, plan, 59 tasks in eight
+   phases, the board reconciled). Next: F9.1, the toolchain and Game Center setup (#227, and
+   #225, CI on Xcode 27), then the implementation with `/speckit-implement`. 1.1 also carries
+   the 1.0 follow-ups: #220 to #225 (#221 a neutral word for a piece, #222 Redo, #224 the second
+   restore alert on iOS 27.2).
 
 ## Order and dependencies
 
@@ -249,13 +160,9 @@ E5 and E6 can swap places. Within an epic, the slice's `tasks.md` sets the final
   test) can be hit the same way; E4's are measured alone, and the launch test only reports.
 - E5's saved-game format is version 1; any change to `GameState`'s coding needs a new version, or
   older saves become unreadable (shown once on Home). A test fixture guards it.
-- E4's checks by hand are open for the user: the playtest (§4), timing on an iPhone (§5; since
-  build 5 even Hard chooses in milliseconds, so the half-second minimum sets the pace), a VoiceOver
-  game (§6), and pressing Home while the computer thinks (§3), which UI tests cannot do inside the
-  half-second thinking.
-- Launch time on the iPhone: a first Release measurement gave a median of 231 ms over five cold
-  launches (E8 research R4); #181 records ten. The local baseline (Intel simulator, Debug build)
-  is 3.6 s and only guards against regressions.
+- Launch time on the iPhone: build 5's cold launches on the owner's iPhone 16 (iOS 27.2.1) have
+  a median of 0.405–0.409 s, 5–9 ms over the 0.4 s budget; accepted for 1.0, and #220 (1.1) finds
+  the cause with Instruments. The local simulator baseline only guards against regressions.
 - E8's device is the owner's iPhone 16 (2024, iPhone17,3), older than Constitution VII.1's "last
   two hardware generations"; a pass on it counts (newer models are faster), and a miss that
   remains after profiling is decided on a newer iPhone (E8 clarify). On iOS 27.0.1, Xcode 26.3
@@ -273,34 +180,23 @@ E5 and E6 can swap places. Within an epic, the slice's `tasks.md` sets the final
   switched on (`git config core.hooksPath scripts/hooks`, set in this clone on 2026-10-25); CI runs
   the same check after each push. A new clone must set it before the API key exists.
 - A new build can reach external testers at once: builds 4 and 5 each read `APPROVED` moments after
-  their Beta App Review submission, for a reason not known, so a build must be ready for testers when
-  it is submitted, and a tester may be on any build in the group.
-- Five external testers (the first installed build 4 and sent two reports, answered by build 5's
-  easier levels and the owner's email; two more, both new to checkers, added 2026-11-06 and
-  installed; a fourth and a fifth, both new to checkers, invited 2026-11-09).
-  Their week of feedback, to 2026-11-13 or later (2026-11-16 for the last two), is what most delays the
-  submission. No report has come since 2026-11-05: testers who install but never play or report
-  would leave RC-04 and RC-05 unplayed, so the owner may need to ask them near the week's end.
-- E8 depends on the user and on Apple: the phone sitting, the external testers and App Review. Tasks that wait
-  on them are marked in E8's `tasks.md`; the rest (verification, measurements, diagnostics, icon,
-  texts, screenshots, pages) does not wait.
-- The development Mac (2019 Intel MacBook Pro, macOS 15.8.1) cannot run Xcode 27 (Apple silicon
-  and macOS Tahoe 26.6 required), nor Xcode 26.4.1 to 26.6 (macOS Tahoe 26.2), and Tahoe does not
-  support the MacBook Pro (15-inch, 2019); so Xcode 26.3 is its last Xcode, the project stays on
-  it; the constitution's toolchain line was amended to match (v1.2.0, spec FR-032). App Store
-  Connect requires the iOS 26 SDK since 2026-04-28 and has announced no iOS 27 SDK date yet
-  (expected around April 2027, E8 research R2): if 1.0 is not submitted by then, or for any
-  later update, an Apple silicon Mac is needed.
+  their Beta App Review submission, so a build must be ready for testers when it is submitted.
+- App Review can ask for more information rather than reject: 1.0's first answer was Guideline
+  2.1, "Information Needed" (a screen recording on a physical device with the latest iOS, and
+  answers on purpose, services, regions and regulated material). The answers are in
+  `release/store-listing.md`'s review notes; keep them current for each update.
+- The development Mac is now a Mac Studio (Apple silicon) with Xcode 27.2, used for 1.0's
+  submission; CI still pins Xcode 26.3, and one blocking test fails only on iOS 27.2 (#224).
+  #225 moves CI and the release toolchain to Xcode 27 before 1.1.
 - Command-line builds do not update `Localizable.xcstrings`; run `scripts/sync-string-catalog.sh`
   after adding or removing strings, or CI fails. Plural variations (Statistics' counts) are
   written by hand in the catalog's layout; `scripts/check-string-catalog.sh
   checkers/checkers/Localizable.xcstrings .build/DerivedData` confirms a sync keeps them. Return
   optional strings from a `switch` with explicit `return`s, or the compiler extracts only one of
   them (HANDOFF.md, E3 lessons).
-- E3 was validated by automated tests; a full game played by hand and a visual review at the
-  largest text size are still open for the user (`specs/003-game-experience/checklists/validation.md`).
-- E7's VoiceOver game by hand (SC-001, quickstart §3) is open for the user: XCUITest cannot drive
-  VoiceOver, so announcements and focus are tested through the `Announcer` seam and the session.
+- The VoiceOver checks by hand (E7's game, E4's computer moves, Statistics, Rules, Settings:
+  RC-03, RC-07, RC-11, RC-17, RC-18) were accepted for 1.0 on the automated tests, since the owner
+  could not get VoiceOver going on the phone; XCUITest cannot drive VoiceOver. Run them when it can.
 - The accessibility audit allow-list has three entries, all Dynamic Type reports on system
   components: the setup row a scrolling form cuts at the screen's edge (a line), the texts of system alerts (the abandon question, the restore notices), and
   since E6 the Settings texts its form cuts at the bottom edge (the Game section's header and
@@ -341,8 +237,8 @@ E5 and E6 can swap places. Within an epic, the slice's `tasks.md` sets the final
   15). Since build 5 the app's Hard looks 3 turns ahead and takes milliseconds; the job's slow part
   is the match against build 4's Hard (about 3 minutes on this Mac), which keeps the 1.5-million-node
   search in the suite.
-- SC-005 (the computer's timing) is defined on a recent iPhone; E8 measures it on the owner's
-  iPhone 16 from a log line per computer turn (E8 research R6), closing E4's open timing check.
+- SC-005 (the computer's timing) passes on the owner's iPhone 16: the first step came within
+  0.5–1.0 s in 100% of turns at each level (E8 T021). The sound delay misses its 0.1 s (#223).
 - Debug builds search slowly (the simulator app and the blocking tests): engine tests in the blocking
   plan must use small search limits. Since build 5 every level, Hard included, runs there quickly, and
   the 0.8 s limit is only a guard.
@@ -667,7 +563,7 @@ Sizes: S, M, L. "after #n" marks a blocked-by link between tasks.
 - [x] #203 Validate the E6 slice and update project docs · S · after #142, #152
 - [x] #204 Give CI's build-and-test job a 45-minute time limit · S
 
-### E8 Release 1.0 (#169) · M5 Release 1.0 · P2 · 16/22 tasks
+### E8 Release 1.0 (#169) · M5 Release 1.0 · P2 · 22/22 tasks
 
 **F8.0 Specification (Spec Kit)** (#170) · FRD §18
 
@@ -686,33 +582,67 @@ Sizes: S, M, L. "after #n" marks a blocked-by link between tasks.
 
 **F8.2 Performance** (#180) · Constitution VII
 
-- [~] #181 Cold launch under 400 ms on a recent iPhone (release build) · S
-- [~] #182 Hitch-ratio check during play and AI turns · S
+- [x] #181 Cold launch under 400 ms on a recent iPhone (release build) · S
+- [x] #182 Hitch-ratio check during play and AI turns · S
 - [x] #206 Keep the 6-turn speed check reliable on the development Mac · S
 
 **F8.3 App Store delivery** (#183)
 
 - [x] #184 App icon and launch screen · M
 - [x] #185 App Store metadata, screenshots and privacy label (Data Not Collected) · M
-- [~] #186 TestFlight build and beta round · S
-- [~] #187 Submit for App Store review · S
-- [~] #205 Validate the E8 slice and update project docs · S
+- [x] #186 TestFlight build and beta round · S
+- [x] #187 Submit for App Store review · S
+- [x] #205 Validate the E8 slice and update project docs · S
 - [x] #215 Check that Game setup's Start is easy to find on iPhones · S
 - [x] #216 Keep Game setup's Start always visible (FR-SETUP-07) · S
 - [x] #217 Fit Game setup's choices on screen without scrolling (FR-SETUP-08) · S
 - [x] #218 Fit Settings on screen without scrolling (FR-SET-05) · S
-- [~] #219 Make every level easier: Easy, Medium and Hard look 1, 2 and 3 turns ahead (FR-AI-02) · S
+- [x] #219 Make every level easier: Easy, Medium and Hard look 1, 2 and 3 turns ahead (FR-AI-02) · S
 
-### E9 Online play (#207) · M6 Release 1.1 · P2 · 0/6 tasks
+### E9 Online play (#207) · M6 Release 1.1 · P2 · 6/19 tasks
 
 **F9.0 Specification (Spec Kit)** (#208) · FRD §2, §18, §19 and a new Online play section
 
-- [ ] #209 E9 Revise the FRD (1.4) and the constitution (1.3.0) for online play · S
-- [ ] #210 E9 Specify: write spec.md with /speckit-specify · S · after #209
-- [ ] #211 E9 Clarify: resolve open questions with /speckit-clarify · S
-- [ ] #212 E9 Plan: write plan.md with /speckit-plan, including the Constitution Check · S
-- [ ] #213 E9 Tasks: generate tasks.md with /speckit-tasks and check it with /speckit-analyze · S
-- [ ] #214 E9 Reconcile this epic's board tasks with tasks.md · S
+- [x] #209 E9 Revise the FRD (1.4) and the constitution (1.3.0) for online play · S
+- [x] #210 E9 Specify: write spec.md with /speckit-specify · S · after #209
+- [x] #211 E9 Clarify: resolve open questions with /speckit-clarify · S
+- [x] #212 E9 Plan: write plan.md with /speckit-plan, including the Constitution Check · S
+- [x] #213 E9 Tasks: generate tasks.md with /speckit-tasks and check it with /speckit-analyze · S
+- [x] #214 E9 Reconcile this epic's board tasks with tasks.md · S
+
+**F9.1 Toolchain and Game Center setup** (#226) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #227 E9 Game Center capability, the no-network allowance and Log.online · S
+- [ ] #225 Move CI and the release toolchain to Xcode 27 (Constitution: the toolchain is the development Mac's latest Xcode) · M
+- [ ] #224 Second restore alert missing on iOS 27.2 when both the save and the record are damaged (FR-STAT-06) · S
+
+**F9.2 Device spikes** (#228) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #229 E9 Spikes S0–S3 on two devices and the owner's decisions · M
+
+**F9.3 Play a friend online** (#230) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #231 E9 Online messages and seams · M
+- [ ] #232 E9 Online game end to end (US1) · L
+- [ ] #233 E9 Connection failures and away time (US2) · M
+
+**F9.4 Rematch** (#234) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #235 E9 Rematch and Done (US3) · S
+
+**F9.5 Online record** (#236) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #237 E9 Record version 2 and the Online section (US4) · S
+
+**F9.6 Offline play untouched** (#238) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #239 E9 Saved game and sign-in guarantees (US5) · S
+
+**F9.7 Polish and close-out** (#240) · FRD section 20 (FR-ONL-01 to FR-ONL-14) and `specs/009-online-play/`
+
+- [ ] #241 E9 Accessibility audit and VoiceOver check · S
+- [ ] #242 E9 Privacy page and 1.1 store texts · S
+- [ ] #243 E9 Traceability, docs and close-out · M
 <!-- END GENERATED: backlog -->
 
 ## Change log
@@ -1454,3 +1384,10 @@ Sizes: S, M, L. "after #n" marks a blocked-by link between tasks.
   two) with both playtests, then the release checklist and the phone measurements on build 5; E9
   still waits for the 1.0 submission. `HANDOFF.md` updated (current state, the session's lessons,
   next steps).
+- 2026-12-03: **E8 Release 1.0 done; version 1.0 is on the App Store.** App Review approved
+  build 5 on 2026-12-02 after the Guideline 2.1 information request; the owner released it on
+  2026-12-03; tag `v1.0`. E8's last tasks closed (T021, T022, T046–T048, T053–T057, T063):
+  `checkers/CLAUDE.md` updated, the phone results and the quickstart recorded; #169, #180, #181,
+  #182, #183, #186, #187, #205 and #219 Done; #220 to #223 moved to M6 Release 1.1. GitHub access
+  restored with a new classic token; `gh` reinstalled in `~/.local/bin` on the new Mac. Next up:
+  E9's F9.1.
