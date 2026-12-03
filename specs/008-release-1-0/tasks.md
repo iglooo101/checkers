@@ -191,8 +191,8 @@ description: "Task list for the Release 1.0 slice (epic E8)"
 ### Implementation for User Story 6
 
 - [X] T050 [US6] Add `submit-check <n>` to `scripts/release.sh` per the contract and research R16 (notes name unaffected items as "cannot affect RC-nn, …"). T049 passes. Done 2026-10-28.
-- [ ] T051 [US6] **Owner, Apple:** when `scripts/release.sh submit-check <n>` passes, submit build `<n>` as version 1.0 with the App Review notes from `release/store-listing.md`, release set to manual; `record <n> submitted`. On a rejection (FR-029): record the round (reason and answer) in `Spec/checklists/release.md`; fix the listing, or the app through T048; `submit-check` again; resubmit.
-- [ ] T052 [US6] **Apple:** on approval, confirm "Pending Developer Release" in App Store Connect, `record <n> approved`, tag the build's commit `git tag -a v1.0 <sha> -m "Version 1.0 (build <n>)"` and push the tag (FR-030; tags run no CI). Record in `validation.md` §7 (SC-010).
+- [X] T051 [US6] **Owner, Apple:** when `scripts/release.sh submit-check <n>` passes, submit build `<n>` as version 1.0 with the App Review notes from `release/store-listing.md`, release set to manual; `record <n> submitted`. On a rejection (FR-029): record the round (reason and answer) in `Spec/checklists/release.md`; fix the listing, or the app through T048; `submit-check` again; resubmit. Done: build 5 submitted 2026-12-01; Guideline 2.1 information request answered and resubmitted 2026-12-02 (round in `release/store-listing.md`'s review notes); approved 2026-12-02.
+- [ ] T052 [US6] **Apple:** on approval, confirm "Pending Developer Release" in App Store Connect, `record <n> approved`, tag the build's commit `git tag -a v1.0 <sha> -m "Version 1.0 (build <n>)"` and push the tag (FR-030; tags run no CI). Record in `validation.md` §7 (SC-010). 2026-12-03: "Pending Developer Release" confirmed, `record 5 approved`, released by the owner (Ready for Distribution), `validation.md` §7. Open: the `v1.0` tag on `dbae342`, which waits for GitHub access.
 
 **Checkpoint**: US6 complete: version 1.0 is approved and waits for the owner; E8 is done.
 

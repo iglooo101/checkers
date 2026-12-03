@@ -621,6 +621,13 @@ Before any app code of the slice, on `008-release-1-0`:
   an open item, a failed one, one accepted without a reason, a build that is not the latest, one
   only uploaded, a rejected one, and an item from an earlier build that a later build's notes do
   not cover.
+- **Submission and release** (T051, T052, SC-010): build 5 submitted as version 1.0 on 2026-12-01,
+  manual release. App Review asked for more information (Guideline 2.1) on 2026-12-02; the owner
+  answered with a screen recording from the iPhone (iOS 27.2.1) and new review notes and
+  resubmitted the same day. Approved 2026-12-02 at 14:03 EST, "Pending Developer Release" (App
+  Apple ID 6828523739, SKU `checkers-ios`); `release.sh record 5 approved`. Released by the owner on
+  2026-12-03: App Store Connect shows "1.0 Ready for Distribution". The `v1.0` tag on `dbae342`
+  waits for GitHub access.
 
 ## §8 CI
 

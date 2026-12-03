@@ -78,17 +78,34 @@ Free (no in-app purchases), in every country and region except China mainland, l
 
 ## App Review notes
 
+<!-- Rewritten 2026-12-02 for App Review's "Guideline 2.1 - Information Needed" request on
+build 5 (submission 6f33d4f4); sent with a screen recording in the Attachment field. -->
+
 Checkers needs no account and no sign-in, works fully offline and has nothing to configure.
 
-How to see each feature:
+1. Screen recording
+Attached (Attachment field): a recording on an iPhone running iOS 27.2.1, the latest release. It starts at launch and shows the typical flow: Home, a game against the computer, a two-player game, Undo and Resign, leaving a game and continuing it, Statistics, Rules and Settings. The app has no accounts, no user-generated content and no paid content or In-App Purchases, so there is no sign-up, login, account deletion, reporting or purchase flow to show.
+
+2. Purpose and audience
+Checkers is a classic American checkers (draughts) board game for anyone who enjoys a quick strategy game, from beginners to experienced players. It lets one person play against the computer at three levels (Easy, Medium, Hard), or two people play each other on the same iPhone, without ads, accounts or an internet connection. Saved games, statistics, three board themes, sound effects, move hints and full VoiceOver support make it easy to pick up and accessible.
+
+3. How to see each feature
 - Two-player game: New game › Two players › Start. Both sides play on this iPhone.
 - Against the computer: New game › Computer, choose Easy, Medium or Hard and a side, then Start.
 - Undo and Resign: the menu at the top right of the game screen.
 - Continue: leave a game for Home (menu › Home); Home then offers Continue.
 - Statistics: finish or resign a game against the computer, then open Statistics from Home.
 - Rules and Settings: from Home, or from the game screen's menu. Settings has the board theme, sound effects and move hints.
+No login credentials or sample files are needed.
 
-The app collects no data, makes no network requests and asks for no permission.
+4. External services
+None. The app uses no servers, data providers, authentication services, payment processors, analytics, advertising or AI services. It makes no network requests and asks for no permission; everything runs and is stored on the device.
+
+5. Regional differences
+None. The app works the same in every region and has the same features and content everywhere.
+
+6. Regulated industry or third-party material
+Not applicable. Checkers is a traditional public-domain game; the app's art, icon and sounds are original to this app, and it contains no gambling, licensed or protected third-party material.
 
 ## Privacy label
 

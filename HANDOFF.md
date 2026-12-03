@@ -23,6 +23,24 @@ Last updated: 2026-11-09
 
 ## Current state
 
+- **2026-12-02 (updated 2026-12-03, not yet committed): 1.0 submitted, approved and released.** Build 5 was
+  submitted for App Store review on 2026-12-01 (submission `6f33d4f4-f62c-4999-a868-835921ba44dd`).
+  On 2026-12-02 App Review answered "Guideline 2.1 - Information Needed - New App Submission"
+  (no bug found; it asked for a screen recording on a physical device with the latest iOS and
+  answers about purpose, features, external services, regions and regulated material). The owner
+  recorded a 4.5-minute video on the iPhone (iOS 27.2.1) with QuickTime, attached it, replaced the
+  review notes (now in `release/store-listing.md`) and resubmitted build 5 the same day, manual
+  release. App Review approved it on 2026-12-02 at 14:03 EST (version 1.0, SKU `checkers-ios`,
+  "Pending Developer Release"); the owner clicked Release This Version on 2026-12-03 around 04:00
+  and App Store Connect shows **1.0 Ready for Distribution** (store page
+  https://apps.apple.com/app/id6828523739, up to 24 hours to appear). China mainland stays out
+  (Security Assessment banner noted, nothing to do). `release.sh record 5 approved` is done; still
+  open from T052: tag `v1.0` on `dbae342` and push it, once GitHub access is back. GitHub access was broken from 2026-12-02 (the owner deleted the
+  only token after it was exposed in a chat) until 2026-12-03, when the owner made a new classic
+  token (`repo`, `workflow`, `project`, `read:org`; expires 2027-12-03) and saved it to
+  `../secrets/github.txt` (mode 600) straight from the clipboard, never through the chat. Classic,
+  not fine-grained: fine-grained tokens cannot reach a user-owned Projects board.
+
 - **Repo**: `github.com/iglooo101/checkers`. The repo root is this folder; the Xcode project lives
   in `checkers/` (see `checkers/CLAUDE.md` for commands and layout).
 - **Branches**: `main` is protected: a commit lands only if the `CI gate` check passed for that
@@ -1430,7 +1448,7 @@ Last updated: 2026-11-09
   writing anything.
 - **"Your login expires in 3 days" was Claude Code's own sign-in**, renewed with `/login`. The
   project's own credentials were checked first: the GitHub token in `../secrets/github.txt` expires
-  2027-10-16 (any API response's `github-authentication-token-expiration` header shows it), the `gh`
+  2027-12-03 (any API response's `github-authentication-token-expiration` header shows it), the `gh`
   keychain login does not expire, and the App Store Connect key has no expiry date.
 - **The App Store Connect helper was written again**, as in each session with an App Store Connect
   step since 2026-11-02 (JWT signed with `openssl`, then `urllib`; 2026-11-02 lessons). Every testers' step now needs it, so putting it under
