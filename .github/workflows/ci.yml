@@ -56,12 +56,12 @@ jobs:
     name: build-and-test
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: macos-26
+    runs-on: xcode-27
     # 22–30 minutes by E6 US2; a slow runner reached 30 (CI run 40071432056, #204).
     timeout-minutes: 45
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
-      DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=26.2
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.2
     steps:
       - uses: actions/checkout@v7
 
@@ -102,10 +102,10 @@ jobs:
     name: engine-strength
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 20
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
 

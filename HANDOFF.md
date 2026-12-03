@@ -18,7 +18,11 @@ Last updated: 2026-12-03
   for `CI gate` to pass, then fast-forward `main` (`git push origin <sha>:refs/heads/main`).
 - **No CI for documentation.** Markdown-only changes must not run build or tests (#10, #12).
 - **GitHub access uses the token in `../secrets/github.txt`**, passed only as `GH_TOKEN`; never
-  print or commit it.
+  print or commit it. On the Mac Studio the owner logged `gh` in with it on 2026-12-03
+  (`gh auth login --with-token`, stored in the keyring), so `gh` works without `GH_TOKEN`.
+- **The Mac Studio has no global git identity** (`~/.gitconfig` is missing): commit with
+  `git -c user.name=iglooo101 -c user.email=12980807+iglooo101@users.noreply.github.com`
+  until the owner sets it.
 - **iglooo101 is the only identity** for commits and GitHub; never add Claude/AI attribution.
 
 ## Current state
@@ -121,9 +125,13 @@ Last updated: 2026-12-03
 - **Constitution**: `.specify/memory/constitution.md`, v1.2.0 (ratified 2026-10-15; amended
   2026-10-16: iPhone only, portrait; amended 2026-10-25, spec FR-032: the toolchain is "the
   latest Xcode the development Mac runs, never below the App Store's minimum SDK", and CI uses
-  the same Xcode). Nine principles plus workflow and governance gates. That Xcode is 26.3 for
-  good: 26.4.1 to 26.6 need macOS Tahoe 26.2, Xcode 27 Tahoe 26.6 on Apple silicon, and Tahoe
-  does not support the MacBook Pro (15-inch, 2019).
+  the same Xcode). Nine principles plus workflow and governance gates. That Xcode is **27.2**
+  since the Mac Studio (Apple silicon, macOS 27.2.1); 1.0 was built with 26.3 on the old
+  MacBook Pro (15-inch, 2019). CI runs on GitHub's `xcode-27` runner with
+  `/Applications/Xcode_27.2.app` and tests on the iPhone 17 simulator on iOS 27.2 (#225, T001);
+  `scripts/screenshots.sh` uses the same simulator. On the Mac Studio the iPhone 17 simulator
+  on iOS 27.2 had to be created (`xcrun simctl create "iPhone 17" "iPhone 17"
+  com.apple.CoreSimulator.SimRuntime.iOS-27-2`); only an iPhone Duo came with the runtime.
 - **E8 implementation so far** (2026-10-25): `scripts/device.sh` (`status`, `launch`),
   `scripts/traceability.py` (writes `specs/008-release-1-0/traceability.md`: 84 FRD IDs covered,
   FR-PLAT-02 removed, none missing), `scripts/release.sh` (`archive`, `check`), the
@@ -1556,6 +1564,6 @@ and to Done when complete, and mirror it in `EXECUTION_PLAN.md`.
    branch during the testers' week was offered as an option, and the default (wait) stands.
 8. Follow-ups: put the App Store Connect helper under `scripts/` (the 2026-11-09 lessons), reading
    `../secrets` and printing states and counts only; if the iPhone check of a sound's delay misses
-   0.1 s, move `SoundBank` to `AVAudioEngine` (E6 research R7); keep the CI Xcode pin (26.3) in step with the development
+   0.1 s, move `SoundBank` to `AVAudioEngine` (E6 research R7); keep the CI Xcode pin (27.2 since #225) in step with the development
    Mac; any update after Apple requires the iOS 27 SDK (expected around April 2027) needs an Apple
    silicon Mac and Xcode 27.
