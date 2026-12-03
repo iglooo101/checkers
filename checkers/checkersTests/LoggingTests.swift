@@ -11,16 +11,17 @@ struct LoggingTests {
     }
 
     @Test(
-        "Each feature logs under its own category: app, game, setup, computer, storage, settings, sound, diagnostics"
+        "Each feature logs under its own category: app, game, setup, computer, storage, settings, sound, diagnostics, online"
     )
     func featureCategories() {
         #expect(
             Log.Category.allCases.map(\.rawValue) == [
                 "app", "game", "setup", "computer", "storage", "settings", "sound", "diagnostics",
+                "online",
             ])
         _ = [
             Log.app, Log.game, Log.setup, Log.computer, Log.storage, Log.settings, Log.sound,
-            Log.diagnostics,
+            Log.diagnostics, Log.online,
         ]
     }
 }

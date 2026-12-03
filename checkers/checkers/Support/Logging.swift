@@ -15,6 +15,7 @@ nonisolated enum Log {
         case settings
         case sound
         case diagnostics
+        case online
     }
 
     static let app = Logger(subsystem: subsystem, category: Category.app.rawValue)
@@ -25,4 +26,5 @@ nonisolated enum Log {
     static let settings = Logger(subsystem: subsystem, category: Category.settings.rawValue)
     static let sound = Logger(subsystem: subsystem, category: Category.sound.rawValue)
     static let diagnostics = Logger(subsystem: subsystem, category: Category.diagnostics.rawValue)
+    static let online = Logger(subsystem: subsystem, category: Category.online.rawValue)
 }

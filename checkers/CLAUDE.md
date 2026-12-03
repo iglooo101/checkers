@@ -135,7 +135,7 @@ trust the SwiftLint plugin once when asked. Derived data goes to `.build/Derived
 - Confirmations are alerts: on iOS 26 a confirmation dialog opened from a toolbar item shows as a
   popover without Cancel.
 - `checkers/Support/Logging.swift`: `Log` with one `Logger` per feature category under the bundle
-  identifier (`app`, `game`, `setup`, `computer`, `storage`, `settings`, `sound`, `diagnostics`).
+  identifier (`app`, `game`, `setup`, `computer`, `storage`, `settings`, `sound`, `diagnostics`, `online`).
   Never use `print`. Three notice-level lines are measurements that `scripts/device.sh session`
   reads (`device-timings.py`); their texts are fixed by
   `../specs/008-release-1-0/contracts/release-tooling.md`, "Device logs": "Computer turn at
