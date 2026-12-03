@@ -446,6 +446,15 @@ Before any app code of the slice, on `008-release-1-0`:
   question of research R6 is settled by the first run on the phone, which `session` handles
   either way.
 
+- **On the phone** (T021, T022, 2026-12-01, build 5's code at `3f67195` on HKH16, iPhone 16,
+  iOS 27.2.1, charging): `device.sh launch` twice, medians 0.409 and 0.405 s against 0.4 s
+  (miss by 5–9 ms, #220); `device.sh session`: hitch-time ratio 1.47 ms/s, 12 hitches, 0.200 s in
+  all (pass); the computer's first step within 0.5–1.0 s in 100% of turns at each level, slowest
+  535 ms (pass); slowest sound 128.2 ms plus 15.4 ms output latency = 143.6 ms against 100 ms
+  (miss; median 116 ms, #223). `device.sh`'s hitch report failed on a stdin bug (#220's notes);
+  the hitches were read from the result bundle. The owner accepted both misses for 1.0 as not
+  noticeable (release checklist RC-22, RC-23); their Instruments study is 1.1's (#220, #223).
+
 ## §6 TestFlight (US5)
 
 - **Tooling** (T041–T043, 2026-10-28): `release/ExportOptions.plist` (the contract's six values,
@@ -662,3 +671,16 @@ Before any app code of the slice, on `008-release-1-0`:
   engine tests in 30.7 s; the SC-004 count passed after 2.3 s; the sound test passed in about
   5 s) and `engine-strength` 5.6 minutes. `main` fast-forwarded past `ba1b928` with the
   session's close-out; posted on #186 (T041–T043) and #187 (T049, T050).
+
+## §9 Quickstart and close-out (T055, T057, 2026-12-03)
+
+- §1 on the Mac Studio (Xcode 27.2) at `3a5a32a` plus the `CLAUDE.md` change: `scripts/tests/run.sh`
+  16 of 16, `traceability.py --check` and `check-format.sh --strict` pass. The blocking plan runs
+  on CI (iOS 26.2); locally on iOS 27.2 it has one known failure, #224 (T054).
+- §2 to §6: recorded above on build 5 (privacy, iPad, diagnostics, icon and listing, phone
+  timings, TestFlight and testers). §7: build 5 approved 2026-12-02 and released 2026-12-03, tag
+  `v1.0`.
+- Left with the owner: install 1.0 from the App Store on the phone once it appears; the VoiceOver
+  items accepted on automated tests (RC-07, RC-11, RC-17, RC-18) when VoiceOver can be run on the
+  phone; 1.1's follow-ups #220 to #225.
+

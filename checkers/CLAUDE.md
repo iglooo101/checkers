@@ -43,7 +43,18 @@ scripts/release.sh archive <n> | check <archive> | upload <archive> | record <n>
                                         # with a new number; upload with the key in ../secrets;
                                         # rows of release/builds.md
 scripts/release.sh submit-check <n>     # build n may be submitted (checklists/release.md)
+python3 scripts/traceability.py         # rewrite specs/008-release-1-0/traceability.md
+python3 scripts/traceability.py --check # every FRD ID covered by a test that names it (CI)
+python3 scripts/device-timings.py <console.txt>   # judge a device session's timing lines
 ```
+
+A test that names an FRD ID (or a change to `FRD.md`) needs `python3 scripts/traceability.py` run
+and its output committed in the same change; CI runs `--check`. `device.sh` runs the
+`checkers-device` scheme with `xcodebuild test`, not `test-without-building`, which cannot launch
+the app on iOS 27 (E8 research R1). Turn on the pre-push hook once per clone with
+`git config core.hooksPath scripts/hooks`: it refuses a push while key material is tracked
+(`scripts/tests/test-no-secrets.sh`; the repository is public). Secrets (the App Store Connect key,
+the GitHub token) live in `../secrets`, outside the repository; never print them.
 
 Command-line builds need `-skipPackagePluginValidation` (already in `scripts/lib.sh`); in Xcode,
 trust the SwiftLint plugin once when asked. Derived data goes to `.build/DerivedData`.
@@ -123,7 +134,20 @@ trust the SwiftLint plugin once when asked. Derived data goes to `.build/Derived
 - Confirmations are alerts: on iOS 26 a confirmation dialog opened from a toolbar item shows as a
   popover without Cancel.
 - `checkers/Support/Logging.swift`: `Log` with one `Logger` per feature category under the bundle
-  identifier. Never use `print`.
+  identifier (`app`, `game`, `setup`, `computer`, `storage`, `settings`, `sound`, `diagnostics`).
+  Never use `print`. Three notice-level lines are measurements that `scripts/device.sh session`
+  reads (`device-timings.py`); their texts are fixed by
+  `../specs/008-release-1-0/contracts/release-tooling.md`, "Device logs": "Computer turn at
+  <level>: first step after <n> ms" (`GameSession+Timing.swift`), "Sound <name> started <n> ms
+  after its step" and "Output latency <n> ms" (`SoundBank`).
+- Diagnostics (E8, `Features/Diagnostics/`, `../specs/008-release-1-0/contracts/diagnostics.md`):
+  `DiagnosticsSubscriber` (MetricKit, `nonisolated`, as the system calls it on a background queue)
+  turns each payload into `DiagnosticReport`s (crashes, hangs, CPU and disk-write exceptions,
+  launch problems) and writes one line each under `Log.diagnostics` through the `DiagnosticsLog`
+  seam; a damaged payload logs one failure. Nothing is stored, shown or sent. Check it on the
+  phone with Xcode's Debug › Simulate MetricKit Payloads.
+- `checkers/InfoPlist.xcstrings`: the Home Screen name, `CFBundleDisplayName` "Checkers" (the
+  store name is longer: "Checkers – Classic Board Game").
 - `checkers/Localizable.xcstrings`: every user-facing string, as whole sentences. Building in Xcode
   updates it; after command-line builds run `scripts/sync-string-catalog.sh`. CI fails if it
   drifts (`scripts/check-string-catalog.sh`). Return optional strings from a `switch` with explicit
@@ -205,3 +229,13 @@ trust the SwiftLint plugin once when asked. Derived data goes to `.build/Derived
   skip build and tests. Code pushes run `build-and-test` and, in parallel, `engine-strength`
   (the strength matches in Release); the `CI gate` job is the required check and needs both.
   Land work on `main` by fast-forward after the branch is green; no pull requests.
+
+## Release files (E8)
+
+- `../release/`: `builds.md` (every uploaded build and its state, written by `release.sh`),
+  `store-listing.md` (the store texts and App Review notes, one paragraph per line, as entered in
+  App Store Connect), `screenshots/` (from `scripts/screenshots.sh`) and `ExportOptions.plist`.
+  `../specs/008-release-1-0/checklists/release.md` is the release checklist (RC-01…) that
+  `submit-check` reads; every build repeats the items its notes do not rule out.
+- `../docs/`: the support and privacy pages (GitHub Pages from `main`), linked from the listing.
+- Version 1.0 (build 5, tag `v1.0`) was released on the App Store on 2026-12-03.

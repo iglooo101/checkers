@@ -142,6 +142,11 @@ measurements below check the ones the code depends on.
 
 ## 5. Sounds, by ear and on a device (US4, FR-019, SC-003 to SC-005)
 
+- **Measured on an iPhone** (E8 T021, 2026-12-01, build 5's code on HKH16, iOS 27.2.1): the
+  slowest sound started 128.2 ms after its step plus 15.4 ms output latency (median 116 ms),
+  over the 0.1 s budget; by ear it sounds instant, and the owner accepted it for 1.0 (#223,
+  `specs/008-release-1-0/checklists/validation.md` §5).
+
 - 2026-10-24 (T028): the user listened to the four files on the Mac with `afplay` (move, capture,
   crowning, game end, in that order). **Approved as they are**; the recipes and files stand.
 - **Moved to E8 release checklist RC-12 to RC-16** (quickstart §5; the delay also by `scripts/device.sh session`, RC-23): a sound's delay after a step (SC-004,

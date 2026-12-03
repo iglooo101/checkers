@@ -160,6 +160,10 @@ T033, 2026-10-22. Each step of the scenario is covered by the blocking tests, wh
 
 ## 5. Timing on an iPhone (SC-005)
 
+- **Measured on an iPhone** (E8 T021, 2026-12-01, build 5's code on HKH16, iOS 27.2.1): the
+  computer's first step came within 0.5–1.0 s in 100% of turns at every level, slowest 535 ms;
+  SC-005 passes (`specs/008-release-1-0/checklists/validation.md` §5).
+
 **Moved to E8 release checklist RC-23** (`scripts/device.sh session`; needs a recent iPhone with a Release build). Closest proxy, the development
 Mac in Release: Hard's slowest turn 419 ms (every Hard turn of 12 match games timed alone, mean
 262 ms), so with the 0.5 s minimum pause the first step appears at 0.5 s; the 0.8 s limit only
