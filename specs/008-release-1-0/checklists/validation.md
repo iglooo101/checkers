@@ -626,8 +626,8 @@ Before any app code of the slice, on `008-release-1-0`:
   answered with a screen recording from the iPhone (iOS 27.2.1) and new review notes and
   resubmitted the same day. Approved 2026-12-02 at 14:03 EST, "Pending Developer Release" (App
   Apple ID 6828523739, SKU `checkers-ios`); `release.sh record 5 approved`. Released by the owner on
-  2026-12-03: App Store Connect shows "1.0 Ready for Distribution". The `v1.0` tag on `dbae342`
-  waits for GitHub access.
+  2026-12-03: App Store Connect shows "1.0 Ready for Distribution". Tag `v1.0` on `dbae342` pushed
+  2026-12-03.
 
 ## §8 CI
 

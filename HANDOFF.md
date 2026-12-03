@@ -34,8 +34,8 @@ Last updated: 2026-11-09
   "Pending Developer Release"); the owner clicked Release This Version on 2026-12-03 around 04:00
   and App Store Connect shows **1.0 Ready for Distribution** (store page
   https://apps.apple.com/app/id6828523739, up to 24 hours to appear). China mainland stays out
-  (Security Assessment banner noted, nothing to do). `release.sh record 5 approved` is done; still
-  open from T052: tag `v1.0` on `dbae342` and push it, once GitHub access is back. GitHub access was broken from 2026-12-02 (the owner deleted the
+  (Security Assessment banner noted, nothing to do). `release.sh record 5 approved` is done; tag
+  `v1.0` on `dbae342` pushed 2026-12-03, so T052 is done. GitHub access was broken from 2026-12-02 (the owner deleted the
   only token after it was exposed in a chat) until 2026-12-03, when the owner made a new classic
   token (`repo`, `workflow`, `project`, `read:org`; expires 2027-12-03) and saved it to
   `../secrets/github.txt` (mode 600) straight from the clipboard, never through the chat. Classic,
