@@ -29,14 +29,27 @@ struct HomeView: View {
         }
         .navigationTitle("Checkers")
         .alert(restoreTitle, isPresented: $isShowingNotice) {
-            Button("OK") { router.dismissRestoreNotice() }
+            Button("OK") {}
                 .accessibilityIdentifier("home.restoreFailure.ok")
         }
         // Shows each restore notice in turn, the saved game's first (FR-SAVE-05, FR-STAT-06).
-        // The task runs after the update that closed the previous alert; presenting the next one
-        // in that same update would leave it unshown.
-        .task(id: router.restoreNotice) {
-            guard let notice = router.restoreNotice else { return }
+        .onAppear(perform: showNextNotice)
+        .onChange(of: isShowingNotice) { _, isShowing in
+            guard !isShowing, shownNotice != nil else { return }
+            router.dismissRestoreNotice()
+            showNextNotice()
+        }
+    }
+
+    /// Presents the router's next restore notice, if any. On iOS 27 an alert asked for while the
+    /// previous one is still closing is dropped, so the next one waits until the close is over.
+    private func showNextNotice() {
+        guard let notice = router.restoreNotice else {
+            shownNotice = nil
+            return
+        }
+        Task {
+            if shownNotice != nil { try? await Task.sleep(for: .milliseconds(400)) }
             shownNotice = notice
             isShowingNotice = true
         }

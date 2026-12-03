@@ -129,9 +129,7 @@ Last updated: 2026-12-03
   since the Mac Studio (Apple silicon, macOS 27.2.1); 1.0 was built with 26.3 on the old
   MacBook Pro (15-inch, 2019). CI runs on GitHub's `xcode-27` runner with
   `/Applications/Xcode_27.2.app` and tests on the iPhone 17 simulator on iOS 27.2 (#225, T001);
-  `scripts/screenshots.sh` uses the same simulator. On the Mac Studio the iPhone 17 simulator
-  on iOS 27.2 had to be created (`xcrun simctl create "iPhone 17" "iPhone 17"
-  com.apple.CoreSimulator.SimRuntime.iOS-27-2`); only an iPhone Duo came with the runtime.
+  `scripts/screenshots.sh` uses the same simulator.
 - **E8 implementation so far** (2026-10-25): `scripts/device.sh` (`status`, `launch`),
   `scripts/traceability.py` (writes `specs/008-release-1-0/traceability.md`: 84 FRD IDs covered,
   FR-PLAT-02 removed, none missing), `scripts/release.sh` (`archive`, `check`), the

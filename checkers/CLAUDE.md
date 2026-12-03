@@ -89,7 +89,8 @@ trust the SwiftLint plugin once when asked. Derived data goes to `.build/Derived
   `ended`. Leaving a game returns Home at once and keeps it saved (E3's leave alert is gone);
   Start asks "Abandon current game?" while a game is saved. At launch an unreadable save is
   cleared and an unreadable record restarts from zero, each reported once on Home
-  (`restoreNotice`, shown one at a time from a `.task(id:)`). A new format needs a new version:
+  (`restoreNotice`, shown one at a time: the next alert waits 0.4 s after the previous one closes, as
+  iOS 27 drops an alert asked for while another is closing, #224). A new format needs a new version:
   `StorageTests` keeps version 1 fixtures.
 - Settings, themes, sound and rules (E6, `../specs/007-settings-themes-sound-and-rules/contracts/`):
   three settings in `UserDefaults.standard` under `boardTheme`, `soundEffects` and `moveHints`,
