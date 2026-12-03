@@ -680,6 +680,10 @@ Before any app code of the slice, on `008-release-1-0`:
 - §2 to §6: recorded above on build 5 (privacy, iPad, diagnostics, icon and listing, phone
   timings, TestFlight and testers). §7: build 5 approved 2026-12-02 and released 2026-12-03, tag
   `v1.0`.
+- CI (T057): the last code commit, `ef1bb87`, passed with both jobs (run 46785492277:
+  `build-and-test`, `engine-strength`, `CI gate`); the later commits change only documents and
+  passed `CI gate` (runs 47076845126, 47077273404). `main` was fast-forwarded to the branch on
+  2026-12-03.
 - Left with the owner: install 1.0 from the App Store on the phone once it appears; the VoiceOver
   items accepted on automated tests (RC-07, RC-11, RC-17, RC-18) when VoiceOver can be run on the
   phone; 1.1's follow-ups #220 to #225.
